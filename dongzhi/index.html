@@ -125,6 +125,52 @@
   .lantern.l{left:4vw}.lantern.r{right:4vw;animation-delay:1.4s;width:44px}
   @keyframes sway{0%,100%{transform:rotate(3.5deg)}50%{transform:rotate(-3.5deg)}}
 
+  /* ---------- game: 接饺子大作战 ---------- */
+  .game{display:none;padding-top:26px}
+  .game.show{display:block}
+  .game-title{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;text-align:center;
+    font-size:clamp(38px,10vw,52px);margin:0;color:var(--rose);letter-spacing:.05em;
+    text-shadow:0 3px 0 rgba(255,255,255,.92),0 12px 28px rgba(169,80,114,.24)}
+  .game-rule{text-align:center;margin:8px auto 14px;width:fit-content;max-width:100%;padding:7px 18px;border-radius:999px;
+    background:rgba(255,249,243,.72);border:1px solid rgba(255,255,255,.9);backdrop-filter:blur(6px);
+    font-size:14px;font-weight:700;color:#68465F;box-shadow:0 10px 24px rgba(124,90,158,.14)}
+  .game-shell{position:relative;border-radius:34px;overflow:hidden;
+    border:2.5px solid rgba(255,255,255,.96);
+    box-shadow:0 26px 60px rgba(124,90,158,.3),inset 0 0 0 1px rgba(234,187,203,.55)}
+  #gameCanvas{display:block;width:100%;height:clamp(452px,66svh,560px);touch-action:none;cursor:grab}
+  #gameCanvas:active{cursor:grabbing}
+  .hud{position:absolute;top:12px;left:12px;right:12px;display:flex;justify-content:space-between;align-items:center;gap:8px;pointer-events:none;z-index:3}
+  .hud .pill{display:inline-flex;align-items:center;gap:6px;padding:7px 15px;border-radius:999px;
+    background:rgba(255,249,243,.88);border:1.5px solid rgba(255,255,255,.95);backdrop-filter:blur(6px);
+    font-size:15px;font-weight:900;color:#6E3A55;box-shadow:0 8px 20px rgba(124,90,158,.18);font-variant-numeric:tabular-nums}
+  .hud .pill b{font-size:19px;color:var(--rose)}
+  .hud .pill.urgent b{color:#D6455B;animation:urgentPulse .5s ease-in-out infinite alternate}
+  @keyframes urgentPulse{to{transform:scale(1.28)}}
+  .hud .streak{opacity:0;transform:scale(.8);transition:opacity .25s,transform .25s;color:#9A7448}
+  .hud .streak.on{opacity:1;transform:none}
+  .game-overlay{position:absolute;inset:0;z-index:4;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    text-align:center;padding:24px;background:linear-gradient(180deg,rgba(220,211,240,.34),rgba(244,217,226,.42) 55%,rgba(255,249,243,.5));
+    transition:opacity .45s}
+  .game-overlay.hide{opacity:0;pointer-events:none}
+  .game-overlay .big-ico{width:118px;height:auto;filter:drop-shadow(0 14px 22px rgba(124,90,158,.3));animation:bob 3.2s ease-in-out infinite}
+  .game-overlay h3{font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-weight:400;margin:10px 0 4px;
+    font-size:clamp(34px,9vw,46px);color:var(--rose);letter-spacing:.04em;text-shadow:0 3px 0 rgba(255,255,255,.95)}
+  .game-overlay .score-line{margin:2px 0 6px;font-size:17px;font-weight:900;color:#68465F}
+  .game-overlay .score-line b{font-size:26px;color:var(--rose)}
+  .play-btn{margin-top:14px;border:2px solid rgba(255,255,255,.97);color:#6E3A55;
+    background:linear-gradient(180deg,#FFF9F3 0%,#F7CBD9 48%,#EABBCB 100%);
+    font-family:"ZCOOL KuaiLe","Noto Sans SC",sans-serif;font-size:24px;letter-spacing:.14em;text-indent:.07em;
+    padding:14px 46px;border-radius:999px;min-height:60px;
+    box-shadow:0 16px 36px rgba(229,138,165,.46),inset 0 2px 0 #fff,inset 0 -4px 0 rgba(169,80,114,.14);
+    transition:transform .18s}
+  .play-btn:active{transform:scale(.95)}
+  .ghost-btn{margin-top:12px;border:1.5px solid rgba(255,255,255,.92);background:rgba(255,249,243,.72);color:#7A5570;
+    font-size:14.5px;font-weight:800;letter-spacing:.14em;text-indent:.07em;padding:10px 26px;border-radius:999px;min-height:44px;
+    backdrop-filter:blur(6px);transition:transform .18s}
+  .ghost-btn:active{transform:scale(.95)}
+  .skip-row{text-align:center;margin-top:14px}
+  .skip-row .ghost-btn{margin-top:0}
+
   /* ---------- blessing ---------- */
   .blessing{display:none;padding-top:36px}
   .blessing.show{display:block}
@@ -258,7 +304,7 @@
 
     <div class="eyebrow"><span class="heart">♡</span>冬 至 安 暖<span class="heart">♡</span></div>
     <h1>冬至快乐</h1>
-    <p class="sub">一年里夜最长的这一天，<br>给你留了一碗热乎的。</p>
+    <p class="sub">给你留了一碗热乎的 ♡</p>
 
     <div class="bowl-wrap">
       <div class="glow" aria-hidden="true"></div>
@@ -434,6 +480,44 @@
     <p class="hint" id="hint">点 一 点 这 碗 热 乎 的</p>
   </section>
 
+  <section class="game" id="game" aria-label="接饺子大作战小游戏">
+    <h2 class="game-title">接饺子大作战</h2>
+    <p class="game-rule">拖动小碗接住它们 · 躲开辣椒 · 30 秒</p>
+    <div class="game-shell">
+      <canvas id="gameCanvas" aria-label="游戏画面：左右拖动小碗，接住掉下来的饺子、汤圆和金元宝"></canvas>
+      <div class="hud" aria-hidden="true">
+        <span class="pill" id="hudTime">时间 <b>30</b></span>
+        <span class="pill streak" id="hudStreak">连击 ×0</span>
+        <span class="pill" id="hudScore">得分 <b>0</b></span>
+      </div>
+      <div class="game-overlay" id="gameOverlay">
+        <svg class="big-ico" viewBox="0 0 200 150" aria-hidden="true">
+          <path d="M28 62 L172 62 Q164 122 122 136 L78 136 Q36 122 28 62z" fill="#FFF9F3" stroke="#E8B7C6" stroke-width="3"/>
+          <ellipse cx="100" cy="62" rx="72" ry="13" fill="#FBE3EB" stroke="#E58AA5" stroke-width="3.4"/>
+          <path d="M52 58 q8-26 32-23 q19 3 21 23 q-25 10-53 0z" fill="#FFF6E6" stroke="#E8B7C6" stroke-width="2.6"/>
+          <circle cx="72" cy="48" r="3" fill="#493746"/><circle cx="90" cy="48" r="3" fill="#493746"/>
+          <ellipse cx="63" cy="55" rx="5.6" ry="3.4" fill="#F2A9BC"/><ellipse cx="99" cy="55" rx="5.6" ry="3.4" fill="#F2A9BC"/>
+          <path d="M76 55q5 4 10 0" fill="none" stroke="#493746" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="128" cy="50" r="17" fill="#F7C3D0" stroke="#E8A7BA" stroke-width="2.6"/>
+          <circle cx="121" cy="48" r="2.7" fill="#493746"/><circle cx="135" cy="48" r="2.7" fill="#493746"/>
+          <ellipse cx="114" cy="56" rx="5" ry="3" fill="#EE8FAB"/><ellipse cx="142" cy="56" rx="5" ry="3" fill="#EE8FAB"/>
+          <path d="M123 56q5 4 10 0" fill="none" stroke="#493746" stroke-width="2.2" stroke-linecap="round"/>
+          <g transform="translate(100 102)">
+            <path d="M0 0 C-26-18-42-8-37 6 C-33 18-14 15 0 4 C14 15 33 18 37 6 C42-8 26-18 0 0Z" fill="#F2A9BC"/>
+            <circle r="8.5" fill="#E58AA5"/><circle cx="-2.6" cy="-2.6" r="2.6" fill="#FFF3F7"/>
+          </g>
+          <ellipse cx="76" cy="126" rx="8" ry="4.4" fill="#F2A9BC"/><ellipse cx="124" cy="126" rx="8" ry="4.4" fill="#F2A9BC"/>
+          <path d="M92 124q8 6 16 0" fill="none" stroke="#493746" stroke-width="2.8" stroke-linecap="round"/>
+        </svg>
+        <h3 id="overlayTitle">准备好了吗？</h3>
+        <p class="score-line" id="overlayScore" hidden>得分 <b>0</b></p>
+        <button class="play-btn" id="playBtn">开始接！</button>
+        <button class="ghost-btn" id="overlayGhost" hidden>再玩一次</button>
+      </div>
+    </div>
+    <div class="skip-row"><button class="ghost-btn" id="skipBtn">跳过，直接看祝福 →</button></div>
+  </section>
+
   <section class="blessing" id="blessing" aria-live="polite">
     <div class="flip">
       <div class="main-card">
@@ -445,30 +529,29 @@
         </svg>
         <div class="plum" aria-hidden="true">♡ ✿ ♡</div>
         <h2>冬至快乐</h2>
-        <p>今晚是这一年夜最长的一晚，可从明天起，白天就一点一点变长啦。先吃口热乎的，暖暖和和地，把冬天过成好日子。</p>
-        <p>愿你吃得香、睡得暖，心里亮堂堂的，往后都是光明。</p>
+        <p>夜最长的一晚，吃口热乎的，<br>往后都是光明。</p>
         <div class="sign">— 橙 橙 大 王 —</div>
       </div>
     </div>
 
     <div class="cards" id="cards">
-      <button class="card"><span class="ico">🥟</span>饺子吃饱饱，耳朵不冻，冬天也不怕冷啦</button>
-      <button class="card"><span class="ico">🍡</span>汤圆圆滚滚，好运也跟着团团转过来</button>
-      <button class="card"><span class="ico">🌙</span>今晚夜最长，可往后每一天，天都亮得更早一点</button>
-      <button class="card"><span class="ico">🧣</span>手要暖暖的，心要热热的，日子要甜甜的</button>
-      <button class="card"><span class="ico">🧨</span>寒气退退退，福气进进进，冬至快乐！</button>
-      <button class="card"><span class="ico">🍲</span>吃一口热乎的，把这一年的疲惫都化掉</button>
-      <button class="card"><span class="ico">🌸</span>梅花都开了，你的好运也快到啦</button>
-      <button class="card"><span class="ico">🛏️</span>愿你被窝暖、饭菜香、身边有人惦记</button>
-      <button class="card"><span class="ico">🌱</span>冬至过后，春天就不远啦，再坚持一下下</button>
+      <button class="card"><span class="ico">🥟</span>饺子吃饱饱，耳朵不冻啦</button>
+      <button class="card"><span class="ico">🍡</span>汤圆圆滚滚，好运团团转</button>
+      <button class="card"><span class="ico">🌙</span>往后每一天，天都亮得更早</button>
+      <button class="card"><span class="ico">🧣</span>手暖暖，心热热，日子甜甜</button>
+      <button class="card"><span class="ico">🧨</span>寒气退退退，福气进进进</button>
+      <button class="card"><span class="ico">🍲</span>一口热乎的，疲惫都化掉</button>
+      <button class="card"><span class="ico">🌸</span>梅花开了，好运快到啦</button>
+      <button class="card"><span class="ico">🛏️</span>被窝暖，饭菜香，有人惦记</button>
+      <button class="card"><span class="ico">🌱</span>冬至过后，春天就不远啦</button>
     </div>
 
     <div class="finale">
       <p class="big">冬至快乐</p>
       <p class="who">— 橙 橙 大 王 —</p>
-      <button class="again" id="againBtn">♡ 再放一场爱心烟花 ☆</button>
+      <button class="again" id="againBtn">♡ 再放一场烟花 ☆</button>
       <br>
-      <p class="hint">点 屏 幕 任 意 处 ， 都 有 烟 花 哦</p>
+      <p class="hint">点 任 意 处 放 烟 花</p>
     </div>
   </section>
 </main>
@@ -694,10 +777,27 @@
   /* welcome sparkle shortly after load */
   if(!reduced) setTimeout(function(){ launch(W*.24); launch(W*.78); }, 650);
 
-  /* ---- open ceremony ---- */
-  var opened = false;
+  /* ---- open ceremony -> game -> blessing ---- */
+  var opened = false, blessingShown = false;
   var blessing = document.getElementById("blessing");
   var hint = document.getElementById("hint");
+  function showBlessing(){
+    if(blessingShown){
+      blessing.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+      return;
+    }
+    blessingShown = true;
+    document.getElementById("skipBtn").parentNode.style.display = "none";
+    blessing.classList.add("show");
+    var cards = blessing.querySelectorAll(".card");
+    cards.forEach(function(c,i){ c.style.transitionDelay = (0.45 + i*0.12) + "s"; });
+    setTimeout(function(){
+      blessing.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+    }, 120);
+    setInterval(function(){
+      if(!document.hidden && !reduced && Math.random() < .75) launch();
+    }, 4200);
+  }
   function openBowl(){
     if(opened) return;
     opened = true;
@@ -709,25 +809,464 @@
     setTimeout(function(){ burst(r.left + r.width*.74, r.top + r.height*.18); }, 340);
     volley(reduced ? 2 : 6);
     setTimeout(function(){
-      blessing.classList.add("show");
-      var cards = blessing.querySelectorAll(".card");
-      cards.forEach(function(c,i){ c.style.transitionDelay = (0.55 + i*0.13) + "s"; });
+      var game = document.getElementById("game");
+      game.classList.add("show");
+      resizeGame();
+      startGameLoop();
       setTimeout(function(){
-        blessing.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
-      }, 650);
-      /* gentle auto fireworks while reading */
-      setInterval(function(){
-        if(!document.hidden && !reduced && Math.random() < .75) launch();
-      }, 4200);
+        game.scrollIntoView({behavior: reduced ? "auto" : "smooth", block:"start"});
+      }, 80);
     }, 1050);
   }
   document.getElementById("openBtn").addEventListener("click", openBowl);
   document.getElementById("bowlBtn").addEventListener("click", openBowl);
   document.getElementById("againBtn").addEventListener("click", function(){ volley(7); });
 
+  /* ================= 接饺子大作战 ================= */
+  var gCanvas = document.getElementById("gameCanvas");
+  var g = gCanvas.getContext("2d");
+  var gOverlay = document.getElementById("gameOverlay");
+  var overlayTitle = document.getElementById("overlayTitle");
+  var overlayScore = document.getElementById("overlayScore");
+  var playBtn = document.getElementById("playBtn");
+  var ghostBtn = document.getElementById("overlayGhost");
+  var hudTime = document.getElementById("hudTime");
+  var hudScore = document.getElementById("hudScore");
+  var hudStreak = document.getElementById("hudStreak");
+  var GAME_LEN = 30;
+  var gW = 340, gH = 500;
+  var gState = "idle"; /* idle | playing | done */
+  var items = [], floats = [], puffs = [];
+  var score = 0, streak = 0, elapsed = 0, spawnAcc = 0;
+  var bowlX = 170, targetX = 170, bowlVX = 0;
+  var squash = 0, shake = 0, smokeT = 0;
+  var gLast = 0, gLoopOn = false, lastShownSec = -1;
+
+  function resizeGame(){
+    var rect = gCanvas.getBoundingClientRect();
+    if(rect.width < 10) return;
+    var ratio = gW ? bowlX / gW : .5;
+    gW = rect.width; gH = rect.height;
+    gCanvas.width = gW * DPR; gCanvas.height = gH * DPR;
+    g.setTransform(DPR,0,0,DPR,0,0);
+    bowlX = targetX = gW * ratio;
+  }
+  window.addEventListener("resize", resizeGame);
+
+  function rimY(){ return gH - 92; }
+  function setHud(){
+    var remain = Math.max(0, Math.ceil(GAME_LEN - elapsed));
+    if(remain !== lastShownSec){
+      lastShownSec = remain;
+      hudTime.innerHTML = "时间 <b>" + remain + "</b>";
+      hudTime.classList.toggle("urgent", gState === "playing" && remain <= 5);
+    }
+    hudScore.innerHTML = "得分 <b>" + score + "</b>";
+    hudStreak.textContent = "连击 ×" + streak;
+    hudStreak.classList.toggle("on", streak >= 5);
+  }
+
+  function startGame(){
+    items = []; floats = []; puffs = [];
+    score = 0; streak = 0; elapsed = 0; spawnAcc = .45;
+    squash = 0; shake = 0; smokeT = 0; lastShownSec = -1;
+    bowlX = targetX = gW / 2;
+    gState = "playing";
+    document.getElementById("skipBtn").parentNode.style.display = "";
+    gOverlay.classList.add("hide");
+    setHud();
+    startGameLoop();
+  }
+  function titleFor(s){
+    if(s >= 80) return "满福大王";
+    if(s >= 60) return "汤圆富翁";
+    if(s >= 40) return "饺子大王";
+    if(s >= 20) return "汤圆小达人";
+    return "小小吃货";
+  }
+  function endGame(){
+    gState = "done";
+    items = [];
+    overlayTitle.textContent = titleFor(score) + "！";
+    overlayScore.hidden = false;
+    overlayScore.innerHTML = "得分 <b>" + score + "</b>";
+    playBtn.textContent = "看祝福 ♡";
+    ghostBtn.hidden = false;
+    document.getElementById("skipBtn").parentNode.style.display = "none";
+    gOverlay.classList.remove("hide");
+    hudTime.classList.remove("urgent");
+    volley(reduced ? 3 : 8);
+    var rect = gCanvas.getBoundingClientRect();
+    burst(rect.left + rect.width/2, rect.top + rect.height*.36);
+    setTimeout(function(){ burst(rect.left + rect.width*.24, rect.top + rect.height*.24); }, 220);
+    setTimeout(function(){ burst(rect.left + rect.width*.78, rect.top + rect.height*.24); }, 420);
+  }
+  playBtn.addEventListener("click", function(){
+    if(gState === "done") showBlessing();
+    else startGame();
+  });
+  ghostBtn.addEventListener("click", startGame);
+  document.getElementById("skipBtn").addEventListener("click", function(){
+    if(gState === "playing") gState = "idle";
+    showBlessing();
+  });
+
+  /* drag control */
+  var dragging = false;
+  function pointerToBowl(e){
+    var rect = gCanvas.getBoundingClientRect();
+    targetX = Math.max(58, Math.min(gW - 58, e.clientX - rect.left));
+  }
+  gCanvas.addEventListener("pointerdown", function(e){
+    dragging = true;
+    pointerToBowl(e);
+    if(gCanvas.setPointerCapture) try{ gCanvas.setPointerCapture(e.pointerId); }catch(err){}
+    e.preventDefault();
+  });
+  gCanvas.addEventListener("pointermove", function(e){
+    if(dragging || e.pointerType === "mouse") pointerToBowl(e);
+  });
+  ["pointerup","pointercancel"].forEach(function(ev){
+    gCanvas.addEventListener(ev, function(){ dragging = false; });
+  });
+  document.addEventListener("keydown", function(e){
+    if(gState !== "playing") return;
+    if(e.key === "ArrowLeft"){ targetX = Math.max(58, targetX - 42); e.preventDefault(); }
+    if(e.key === "ArrowRight"){ targetX = Math.min(gW - 58, targetX + 42); e.preventDefault(); }
+  });
+
+  function spawnItem(){
+    var roll = Math.random();
+    var type = roll < .44 ? "dumpling" : roll < .74 ? "tangyuan" : roll < .85 ? "ingot" : "chili";
+    var progress = Math.min(1, elapsed / GAME_LEN);
+    var speedScale = Math.max(.85, Math.min(1.12, gH / 520));
+    items.push({
+      type:type,
+      x:rnd(38, gW - 38), y:-36,
+      vy:(168 + 178*progress) * rnd(.86, 1.2) * speedScale,
+      ph:rnd(0, 6.28), sway:rnd(6, 20),
+      color:pick(["#FFFFFF","#F7C3D0","#DCD3F0","#BFE3D8"])
+    });
+  }
+  function addFloat(x, y, text, color){
+    floats.push({x:x, y:y, text:text, color:color, life:1});
+  }
+  function addPuffs(x, y, kind, n){
+    for(var i=0;i<n;i++){
+      puffs.push({x:x + rnd(-14,14), y:y + rnd(-8,8),
+        vx:rnd(-46,46), vy:rnd(-86,-26), r:rnd(4,9),
+        life:1, decay:rnd(.9,1.5), kind:kind,
+        color:pick(COLORS), rot:rnd(0,6.28)});
+    }
+  }
+  function catchItem(it){
+    squash = 1;
+    if(it.type === "chili"){
+      score = Math.max(0, score - 3);
+      streak = 0; shake = 1; smokeT = 1.25;
+      addFloat(bowlX, rimY() - 46, "辣！-3", "#D6455B");
+      addPuffs(bowlX, rimY() - 18, "smoke", 9);
+      if(navigator.vibrate) navigator.vibrate(45);
+    } else {
+      var pts = it.type === "dumpling" ? 1 : it.type === "tangyuan" ? 2 : 5;
+      score += pts; streak++;
+      addFloat(it.x, rimY() - 44, "+" + pts, it.type === "ingot" ? "#C9932B" : "#A95072");
+      addPuffs(it.x, rimY() - 12, it.type === "ingot" ? "star" : "heart", it.type === "ingot" ? 12 : 6);
+      if(it.type === "ingot"){
+        var rect = gCanvas.getBoundingClientRect();
+        burst(rect.left + it.x, rect.top + rimY() - 30);
+        if(navigator.vibrate) navigator.vibrate(18);
+      }
+    }
+    setHud();
+  }
+  function updateGame(dt){
+    elapsed += dt;
+    if(elapsed >= GAME_LEN){ elapsed = GAME_LEN; setHud(); endGame(); return; }
+    var progress = elapsed / GAME_LEN;
+    spawnAcc += dt;
+    var interval = .78 - .42*progress;
+    while(spawnAcc >= interval){ spawnAcc -= interval; spawnItem(); }
+    var ry = rimY();
+    for(var i=items.length-1;i>=0;i--){
+      var it = items[i];
+      it.y += it.vy * dt;
+      it.x += Math.sin(elapsed*2.6 + it.ph) * it.sway * dt;
+      it.x = Math.max(30, Math.min(gW - 30, it.x));
+      if(it.y > ry - 16 && it.y < ry + 30 && Math.abs(it.x - bowlX) < 54){
+        catchItem(it);
+        items.splice(i,1);
+      } else if(it.y > gH + 40){
+        if(it.type !== "chili" && streak > 0){ streak = 0; setHud(); }
+        items.splice(i,1);
+      }
+    }
+    setHud();
+  }
+
+  /* ---- drawing ---- */
+  function face(x, y, s, angry){
+    g.fillStyle = "#493746";
+    g.beginPath(); g.arc(x - 7*s, y, 2.5*s, 0, 6.283); g.fill();
+    g.beginPath(); g.arc(x + 7*s, y, 2.5*s, 0, 6.283); g.fill();
+    if(angry){
+      g.strokeStyle = "#493746"; g.lineWidth = 2*s; g.lineCap = "round";
+      g.beginPath(); g.moveTo(x - 12*s, y - 8*s); g.lineTo(x - 3*s, y - 4.5*s); g.stroke();
+      g.beginPath(); g.moveTo(x + 12*s, y - 8*s); g.lineTo(x + 3*s, y - 4.5*s); g.stroke();
+    }
+    g.fillStyle = "rgba(242,169,188,.95)";
+    g.beginPath(); g.ellipse(x - 13*s, y + 6*s, 5*s, 3.2*s, 0, 0, 6.283); g.fill();
+    g.beginPath(); g.ellipse(x + 13*s, y + 6*s, 5*s, 3.2*s, 0, 0, 6.283); g.fill();
+    g.strokeStyle = "#493746"; g.lineWidth = 2*s; g.lineCap = "round";
+    g.beginPath();
+    if(angry) g.arc(x, y + 11*s, 4.6*s, Math.PI*1.15, Math.PI*1.85);
+    else g.arc(x, y + 3.4*s, 5*s, Math.PI*.15, Math.PI*.85);
+    g.stroke();
+  }
+  function drawItem(it, t){
+    var wiggle = Math.sin(t/260 + it.ph) * .14;
+    g.save();
+    g.translate(it.x, it.y);
+    g.rotate(wiggle);
+    if(it.type === "dumpling"){
+      g.fillStyle = "#FFF6E6"; g.strokeStyle = "#E8B7C6"; g.lineWidth = 2.6;
+      g.beginPath();
+      g.moveTo(-28, 12);
+      g.bezierCurveTo(-26, -14, -12, -24, 0, -24);
+      g.bezierCurveTo(12, -24, 26, -14, 28, 12);
+      g.quadraticCurveTo(0, 24, -28, 12);
+      g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = "#FFF6E6";
+      for(var i=-2;i<=2;i++){
+        g.beginPath(); g.arc(i*11, -20 + Math.abs(i)*3.4, 6.4, 0, 6.283); g.fill(); g.stroke();
+      }
+      face(0, 2, .92, false);
+    } else if(it.type === "tangyuan"){
+      g.fillStyle = it.color; g.strokeStyle = "rgba(169,80,114,.28)"; g.lineWidth = 2.4;
+      g.beginPath(); g.arc(0, 0, 22, 0, 6.283); g.fill(); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.85)";
+      g.beginPath(); g.ellipse(-8, -10, 6, 4, -.6, 0, 6.283); g.fill();
+      face(0, 0, .95, false);
+    } else if(it.type === "ingot"){
+      g.fillStyle = "#F2C14E"; g.strokeStyle = "#D9A441"; g.lineWidth = 2.6;
+      g.beginPath();
+      g.moveTo(-27, 4);
+      g.quadraticCurveTo(-24, 22, 0, 22);
+      g.quadraticCurveTo(24, 22, 27, 4);
+      g.quadraticCurveTo(14, 12, 0, 12);
+      g.quadraticCurveTo(-14, 12, -27, 4);
+      g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = "#F7D774";
+      g.beginPath(); g.ellipse(0, -4, 15, 11, 0, 0, 6.283); g.fill(); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.8)";
+      g.beginPath(); g.ellipse(-6, -8, 5, 3, -.5, 0, 6.283); g.fill();
+      face(0, 8, .72, false);
+    } else {
+      g.rotate(.5);
+      g.fillStyle = "#E8544F"; g.strokeStyle = "#C93B36"; g.lineWidth = 2.6;
+      g.beginPath();
+      g.moveTo(-8, -20);
+      g.bezierCurveTo(16, -18, 24, 2, 12, 20);
+      g.bezierCurveTo(6, 29, -4, 30, -6, 22);
+      g.bezierCurveTo(-14, 8, -16, -8, -8, -20);
+      g.closePath(); g.fill(); g.stroke();
+      g.fillStyle = "rgba(255,255,255,.55)";
+      g.beginPath(); g.ellipse(-5, 2, 3.6, 11, .24, 0, 6.283); g.fill();
+      g.fillStyle = "#5FA86E"; g.strokeStyle = "#47875A"; g.lineWidth = 2.2;
+      g.beginPath();
+      g.moveTo(-13, -17);
+      g.quadraticCurveTo(0, -27, 13, -17);
+      g.quadraticCurveTo(6, -11, 0, -13);
+      g.quadraticCurveTo(-6, -11, -13, -17);
+      g.closePath(); g.fill(); g.stroke();
+      g.strokeStyle = "#47875A"; g.lineWidth = 4; g.lineCap = "round";
+      g.beginPath(); g.moveTo(0, -22); g.quadraticCurveTo(4, -30, 11, -31); g.stroke();
+      face(1, 3, .8, true);
+    }
+    g.restore();
+  }
+  function drawBowl(t){
+    var ry = rimY();
+    var bobY = gState === "playing" ? 0 : Math.sin(t/520) * 4;
+    var tilt = Math.max(-.17, Math.min(.17, bowlVX / 1500));
+    var shakeX = shake > 0 ? Math.sin(t/28) * 4.5 * shake : 0;
+    g.save();
+    g.translate(bowlX + shakeX, ry + bobY);
+    g.rotate(tilt);
+    g.scale(1 + squash*.09, 1 - squash*.13);
+    /* soft shadow */
+    g.fillStyle = "rgba(124,90,158,.2)";
+    g.beginPath(); g.ellipse(0, 76, 56, 10, 0, 0, 6.283); g.fill();
+    /* body */
+    var grad = g.createLinearGradient(0, 0, 0, 68);
+    grad.addColorStop(0, "#FFF9F3"); grad.addColorStop(.55, "#FBE3EB"); grad.addColorStop(1, "#EFD8F2");
+    g.fillStyle = grad; g.strokeStyle = "#E8B7C6"; g.lineWidth = 2.6;
+    g.beginPath();
+    g.moveTo(-60, 0); g.lineTo(60, 0);
+    g.quadraticCurveTo(54, 52, 26, 64);
+    g.lineTo(-26, 64);
+    g.quadraticCurveTo(-54, 52, -60, 0);
+    g.closePath(); g.fill(); g.stroke();
+    g.fillStyle = "#EABBCB";
+    g.beginPath();
+    g.moveTo(-26, 64); g.lineTo(26, 64); g.lineTo(21, 76); g.lineTo(-21, 76);
+    g.closePath(); g.fill();
+    /* rim */
+    g.fillStyle = "#FBE3EB"; g.strokeStyle = "#E58AA5"; g.lineWidth = 3.4;
+    g.beginPath(); g.ellipse(0, 0, 60, 12, 0, 0, 6.283); g.fill(); g.stroke();
+    g.fillStyle = "#FFF3D6";
+    g.beginPath(); g.ellipse(0, 0, 48, 8, 0, 0, 6.283); g.fill();
+    /* bow */
+    g.save(); g.translate(0, 30);
+    g.fillStyle = "#F2A9BC";
+    g.beginPath();
+    g.moveTo(0, 0);
+    g.bezierCurveTo(-24, -16, -38, -7, -34, 5);
+    g.bezierCurveTo(-30, 16, -13, 14, 0, 4);
+    g.bezierCurveTo(13, 14, 30, 16, 34, 5);
+    g.bezierCurveTo(38, -7, 24, -16, 0, 0);
+    g.closePath(); g.fill();
+    g.fillStyle = "#E58AA5";
+    g.beginPath(); g.arc(0, 2, 7.5, 0, 6.283); g.fill();
+    g.fillStyle = "#FFF3F7";
+    g.beginPath(); g.arc(-2.4, -.4, 2.2, 0, 6.283); g.fill();
+    g.restore();
+    /* face */
+    if(smokeT > 0){
+      g.strokeStyle = "#493746"; g.lineWidth = 2.8; g.lineCap = "round";
+      [[-22,48],[22,48]].forEach(function(p){
+        g.beginPath();
+        g.moveTo(p[0]-5, p[1]-5); g.lineTo(p[0]+5, p[1]+5);
+        g.moveTo(p[0]+5, p[1]-5); g.lineTo(p[0]-5, p[1]+5);
+        g.stroke();
+      });
+    } else if(streak >= 5 && gState === "playing"){
+      drawHeart(g, -22, 48, 7, "#E58AA5", 1, 0);
+      drawHeart(g, 22, 48, 7, "#E58AA5", 1, 0);
+    } else {
+      g.fillStyle = "#493746";
+      g.beginPath(); g.arc(-22, 48, 3.2, 0, 6.283); g.fill();
+      g.beginPath(); g.arc(22, 48, 3.2, 0, 6.283); g.fill();
+    }
+    g.fillStyle = "rgba(242,169,188,.9)";
+    g.beginPath(); g.ellipse(-34, 55, 7, 4.2, 0, 0, 6.283); g.fill();
+    g.beginPath(); g.ellipse(34, 55, 7, 4.2, 0, 0, 6.283); g.fill();
+    g.strokeStyle = "#493746"; g.lineWidth = 2.6; g.lineCap = "round";
+    g.beginPath();
+    if(smokeT > 0) g.arc(0, 62, 5, Math.PI*1.12, Math.PI*1.88);
+    else g.arc(0, 52, 6, Math.PI*.15, Math.PI*.85);
+    g.stroke();
+    g.restore();
+  }
+  function drawScene(t){
+    var grad = g.createLinearGradient(0, 0, 0, gH);
+    grad.addColorStop(0, "#DCD3F0"); grad.addColorStop(.45, "#F4D9E2");
+    grad.addColorStop(.78, "#FBE8EE"); grad.addColorStop(1, "#FFF3E4");
+    g.fillStyle = grad; g.fillRect(0, 0, gW, gH);
+    /* moon + stars */
+    g.fillStyle = "#FFF3C9"; g.strokeStyle = "#E9C98F"; g.lineWidth = 2.6;
+    g.beginPath(); g.arc(gW - 56, 78, 27, 0, 6.283); g.fill(); g.stroke();
+    g.fillStyle = "#E3D8F2";
+    g.beginPath(); g.arc(gW - 42, 68, 23, 0, 6.283); g.fill();
+    for(var i=0;i<26;i++){
+      var sx = (i*97.3) % gW, sy = (i*61.7) % (gH*.55);
+      var tw = .3 + .7*Math.abs(Math.sin(t/700 + i*1.7));
+      drawStar(g, sx, sy + 14, 3.4 + (i%3), i%3 ? "#FFFFFF" : "#E9C98F", tw*.85, i);
+    }
+    /* clouds */
+    [[52,86,1],[gW*.42,58,.72],[gW-118,140,.8]].forEach(function(c){
+      g.fillStyle = "rgba(255,249,243,.92)";
+      g.beginPath();
+      g.ellipse(c[0], c[1], 38*c[2], 17*c[2], 0, 0, 6.283);
+      g.ellipse(c[0]-24*c[2], c[1]+5*c[2], 24*c[2], 13*c[2], 0, 0, 6.283);
+      g.ellipse(c[0]+25*c[2], c[1]+5*c[2], 25*c[2], 13*c[2], 0, 0, 6.283);
+      g.fill();
+    });
+    /* hills */
+    g.fillStyle = "#EFD8F2";
+    g.beginPath(); g.ellipse(gW*.16, gH + 26, gW*.52, 92, 0, Math.PI, 6.283); g.fill();
+    g.fillStyle = "#F9DCE6";
+    g.beginPath(); g.ellipse(gW*.86, gH + 34, gW*.55, 100, 0, Math.PI, 6.283); g.fill();
+    g.fillStyle = "#FFF9F3";
+    g.beginPath(); g.ellipse(gW*.5, gH + 58, gW*.72, 92, 0, Math.PI, 6.283); g.fill();
+    /* falling snow specks */
+    g.fillStyle = "#FFFFFF";
+    for(var j=0;j<34;j++){
+      var px = (j*83.7 + Math.sin(t/1300 + j)*14) % gW;
+      var py = (j*127.3 + t*(.018 + (j%5)*.006)) % (gH + 16) - 8;
+      g.globalAlpha = .4 + (j%4)*.15;
+      g.beginPath(); g.arc(px < 0 ? px + gW : px, py, 1.6 + (j%3), 0, 6.283); g.fill();
+    }
+    g.globalAlpha = 1;
+    items.forEach(function(it){ drawItem(it, t); });
+    drawBowl(t);
+    /* puffs */
+    puffs.forEach(function(p){
+      if(p.kind === "smoke"){
+        g.globalAlpha = Math.max(p.life,0)*.55;
+        g.fillStyle = "#9A8FA3";
+        g.beginPath(); g.arc(p.x, p.y, p.r*(1.7-p.life), 0, 6.283); g.fill();
+        g.globalAlpha = 1;
+      } else if(p.kind === "star"){
+        drawStar(g, p.x, p.y, p.r*1.7, p.color, Math.max(p.life,0), p.rot);
+      } else {
+        drawHeart(g, p.x, p.y, p.r*1.25, p.color, Math.max(p.life,0), p.rot);
+      }
+    });
+    /* floating score text */
+    floats.forEach(function(f){
+      g.save();
+      g.globalAlpha = Math.max(f.life,0);
+      g.font = "26px 'ZCOOL KuaiLe','Noto Sans SC',sans-serif";
+      g.textAlign = "center";
+      g.lineWidth = 6; g.strokeStyle = "rgba(255,249,243,.95)"; g.lineJoin = "round";
+      g.strokeText(f.text, f.x, f.y);
+      g.fillStyle = f.color;
+      g.fillText(f.text, f.x, f.y);
+      g.restore();
+    });
+  }
+  function gameFrame(t){
+    var dt = Math.min(.05, (t - gLast) / 1000 || .016);
+    gLast = t;
+    /* bowl easing */
+    var prevX = bowlX;
+    bowlX += (targetX - bowlX) * Math.min(1, dt*16);
+    bowlVX = dt > 0 ? (bowlX - prevX) / dt : 0;
+    squash = Math.max(0, squash - dt*5.5);
+    shake = Math.max(0, shake - dt*3.2);
+    if(smokeT > 0){
+      smokeT -= dt;
+      if(Math.random() < .55) addPuffs(bowlX + rnd(-18,18), rimY() - 14, "smoke", 1);
+    }
+    if(gState === "playing") updateGame(dt);
+    for(var i=puffs.length-1;i>=0;i--){
+      var p = puffs[i];
+      p.x += p.vx*dt; p.y += p.vy*dt; p.vy -= 26*dt; p.life -= p.decay*dt;
+      if(p.life <= 0) puffs.splice(i,1);
+    }
+    for(var j=floats.length-1;j>=0;j--){
+      floats[j].y -= 56*dt; floats[j].life -= dt*1.15;
+      if(floats[j].life <= 0) floats.splice(j,1);
+    }
+    drawScene(t);
+    if(gState === "playing" || !blessingShown){
+      requestAnimationFrame(gameFrame);
+    } else {
+      gLoopOn = false;
+    }
+  }
+  function startGameLoop(){
+    if(gLoopOn) return;
+    gLoopOn = true;
+    gLast = performance.now();
+    requestAnimationFrame(gameFrame);
+  }
+
   /* tap anywhere = fireworks */
   var lastTap = 0;
   document.addEventListener("pointerdown", function(e){
+    if(e.target.closest && e.target.closest(".game-shell")) return;
     var now = Date.now();
     if(now - lastTap < 90) return;
     lastTap = now;
